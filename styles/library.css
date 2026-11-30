@@ -2,6 +2,7 @@
   --content-max-width: 900px;
 
   font-family: var(--font-serif);
+  text-wrap: pretty;
 }
 
 /*
@@ -96,6 +97,7 @@ ol {
 
 .library {
   padding: var(--spacing-200) 0;
+  text-wrap: balance;
 
   @media (min-width: 48rem) {
     padding: var(--spacing-400) 0;
@@ -191,19 +193,7 @@ ol {
     font-size: var(--font-size-clamp-about);
     line-height: var(--line-height-loose);
     padding: var(--spacing-100) 0;
-
-    &:first-letter {
-      display: block;
-      float: left;
-
-      font-size: var(--pt-double-great-primer);
-      text-transform: uppercase;
-      background: url(../assets/library/versal-background.svg) center center / contain no-repeat;
-      padding: 0.85em;
-      margin-right: 0.25em;
-      margin-bottom: calc(var(--spacing-50) * -1);
-      margin-left: calc(var(--spacing-50) * -1);
-    }
+    text-wrap: balance;
   }
 
   & aside {
@@ -231,6 +221,11 @@ ol {
     }
 
     & h3 {
+      display: flex;
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.5em;
+
       font-size: var(--pt-pica);
       margin: unset;
       margin-bottom: var(--spacing-50);
@@ -255,6 +250,36 @@ ol {
 
   & img {
     margin: var(--spacing-50) auto;
+  }
+
+  &[data-chapter="one"] > p:first-of-type:first-letter {
+    float: left;
+    font-size: var(--pt-double-great-primer);
+    text-transform: uppercase;
+    font-style: normal;
+    background: url(../assets/library/versal-prisoner.svg) center center / contain no-repeat;
+    padding: 1em;
+    margin-right: var(--spacing-100);
+  }
+
+  &[data-chapter="two"] > p:first-of-type:first-letter{
+    float: left;
+    font-size: var(--pt-double-great-primer);
+    text-transform: uppercase;
+    font-style: normal;
+    background: url(../assets/library/versal-oracle.svg) center center / contain no-repeat;
+    padding: 1em;
+    margin-right: var(--spacing-100);
+  }
+
+  &[data-chapter="three"] > p:first-of-type:first-letter {
+    float: left;
+    font-size: var(--pt-double-great-primer);
+    text-transform: uppercase;
+    font-style: normal;
+    background: url(../assets/library/versal-luminary.svg) center center / contain no-repeat;
+    padding: 1em;
+    margin-right: var(--spacing-100);
   }
 }
 
